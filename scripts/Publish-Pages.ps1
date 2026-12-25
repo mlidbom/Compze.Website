@@ -49,7 +49,7 @@ $work = New-TemporaryFolder
 $env:GIT_INDEX_FILE = Join-Path $work index
 try {
     Copy-DeclaredPages $checkout "$work/pages"
-    git -C "$work/pages" --git-dir=$(git -C $checkout rev-parse --absolute-git-dir) --work-tree="$work/pages" add --all --force .
+    git -C "$work/pages" --git-dir=$(git -C $checkout rev-parse --absolute-git-dir) --work-tree="$work/pages" -c core.safecrlf=false add --all --force .
     $tree = git -C $checkout write-tree
     if ($previous -and $tree -eq (git -C $checkout rev-parse "$previous^{tree}")) { Write-Host 'The pages are the same as those published last.'; return }
     $message = "The pages of $(git -C $checkout log -1 --format='%h: %s')`n`nPages-of: $commit"
