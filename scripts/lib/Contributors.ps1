@@ -3,7 +3,7 @@
 #
 # compze.net-pages.json, at the root of a contributor's repository, says where its pages are:
 #   {
-#     "pages": { "docs/tessaging": "src/Compze.Tessaging/_docs" },             address on compze.net: folder or file here
+#     "pages": { "docs/tessaging": "website/Compze.Tessaging.Website/docs/tessaging" },             address on compze.net: folder or file here
 #     "moved": { "/Compze/Tessaging/_docs/*": "/docs/tessaging/:splat" }       old address: new one, as in Cloudflare's _redirects
 #   }
 

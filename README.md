@@ -32,7 +32,7 @@ warns of it, and publishes: that repository corrects its page.
 
    ```json
    {
-     "pages": { "docs/tessaging": "src/Compze.Tessaging/_docs" },
+     "pages": { "docs/tessaging": "website/Compze.Tessaging.Website/docs/tessaging" },
      "moved": { "/Compze/Tessaging/_docs/*": "/docs/tessaging/:splat" }
    }
    ```
