@@ -1,0 +1,33 @@
+# Runs the specifications on every push, and publishes compze.net with what a push to main changed.
+name: Main
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  specifications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+      - name: Run the specifications
+        shell: pwsh
+        run: specifications/Run-Specifications.ps1
+
+  publish:
+    needs: specifications
+    # wip: the contributors have no published pages yet. Replace `false` with github.ref == 'refs/heads/main' when they have.
+    if: false
+    permissions:
+      contents: write # What publish.yml asks for: it needs it when a contributor calls it.
+    uses: ./.github/workflows/publish.yml
+    secrets:
+      publishing-key: ${{ secrets.COMPZE_NET_PUBLISHING_KEY }}

@@ -1,0 +1,65 @@
+# Publishes compze.net with the calling repository's pages as the commit the calling workflow runs on has them. README.md says how
+# a repository calls it. This repository calls it too, from main.yml, for the shared part of the site.
+name: Publish compze.net
+
+on:
+  workflow_call:
+    secrets:
+      publishing-key:
+        description: The key that may update the Cloudflare Worker compze-net, which the calling repository has as its secret COMPZE_NET_PUBLISHING_KEY
+        required: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "true"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # For the calling repository's branch published-pages
+    # One at a time within a repository. Between repositories nothing holds a run back: Publish-Site.ps1 says how that works out.
+    concurrency:
+      group: publish-compze-net
+      queue: max
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: mlidbom/Compze.Website
+          ref: main
+          path: Compze.Website
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+
+      - uses: actions/checkout@v7
+        if: github.repository != 'mlidbom/Compze.Website'
+        with:
+          path: contributor
+          fetch-depth: 0 # Publish-Pages.ps1 compares the commit with the one whose pages are published.
+
+      - name: Publish the pages to the branch published-pages
+        if: github.repository != 'mlidbom/Compze.Website'
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: Compze.Website/scripts/Publish-Pages.ps1 -Of contributor
+
+      - name: Check the shared part of the site
+        if: github.repository == 'mlidbom/Compze.Website'
+        run: Compze.Website/scripts/Build-Site.ps1
+
+      # wip: Compze still publishes compze.net, from its releases. Delete this condition when it hands the site over.
+      - name: Publish compze.net
+        if: false
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.publishing-key }}
+        run: Compze.Website/scripts/Publish-Site.ps1

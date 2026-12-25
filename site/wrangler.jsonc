@@ -1,4 +1,4 @@
-// How Cloudflare serves compze.net. .github/scripts/Publish-Website.ps1 publishes the site with it.
+// How Cloudflare serves compze.net. scripts/Publish-Site.ps1 publishes the site with it.
 // The address compze.net itself is set on the Worker in Cloudflare: the key that publishes can't change it.
 {
   "name": "compze-net",

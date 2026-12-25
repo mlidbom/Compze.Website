@@ -3,44 +3,18 @@
   "build": {
     "content": [
       {
-        "files": [
-          "**/*.{md,yml}"
-        ],
-        "exclude": [
-          "_site/**",
-          "node_modules/**",
-          "Compze/**",
-          "index/**",
-          "about/**",
-          "README.md"
-        ]
-      },
-      {
-        "files": [
-          "Compze/**/_docs/**/*.{md,yml}"
-        ],
-        "exclude": [
-          "Compze/**/bin/**",
-          "Compze/**/obj/**"
-        ]
+        "files": [ "**/*.{md,yml}" ],
+        "exclude": [ "_site/**", "index/**", "about/**" ]
       }
     ],
     "resource": [
       {
-        "files": [
-          "images/**",
-          "favicon.ico",
-          "logo.jpg",
-          "404.html"
-        ]
+        "files": [ "**/*.{png,jpg,svg}", "favicon.ico", "404.html" ],
+        "exclude": [ "_site/**" ]
       }
     ],
     "output": "_site",
-    "template": [
-      "default",
-      "modern",
-      "template"
-    ],
+    "template": [ "default", "modern", "template" ],
     "globalMetadata": {
       "_appName": "Compze",
       "_appTitle": "Compze",
