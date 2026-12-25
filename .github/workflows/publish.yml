@@ -57,9 +57,7 @@ jobs:
         if: github.repository == 'mlidbom/Compze.Website'
         run: Compze.Website/scripts/Build-Site.ps1
 
-      # wip: Compze still publishes compze.net, from its releases. Delete this condition when it hands the site over.
       - name: Publish compze.net
-        if: false
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.publishing-key }}
         run: Compze.Website/scripts/Publish-Site.ps1

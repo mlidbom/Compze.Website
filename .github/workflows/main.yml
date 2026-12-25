@@ -24,8 +24,7 @@ jobs:
 
   publish:
     needs: specifications
-    # wip: the contributors have no published pages yet. Replace `false` with github.ref == 'refs/heads/main' when they have.
-    if: false
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: write # What publish.yml asks for: it needs it when a contributor calls it.
     uses: ./.github/workflows/publish.yml
