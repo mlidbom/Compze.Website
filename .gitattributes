@@ -2,5 +2,3 @@
 * text=auto eol=lf
 *.sh text eol=lf
 
-# A symlink into the .claude-shared catalog. Git for Windows needs the hint to make it a folder's link before the catalog is there.
-.claude/rules/01-universal-shared symlink=dir
